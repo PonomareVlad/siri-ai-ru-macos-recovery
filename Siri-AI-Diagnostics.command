@@ -201,7 +201,7 @@ if [[ -x /usr/bin/swift ]]; then
   /usr/bin/swift -e '
 import Foundation
 print("Locale.preferredLanguages =", Locale.preferredLanguages)
-let candidates = ["en", "de", "fr", "es", "it", "ja", "ko", "pt"]
+let candidates = ["en", "ru", "fr", "es", "it", "ja", "ko", "pt"]
 print("preferredLocalizations =", Bundle.preferredLocalizations(from: candidates, forPreferences: Locale.preferredLanguages))
 ' 2>/dev/null || echo "Swift/Foundation-Test konnte nicht ausgeführt werden."
 else
@@ -342,13 +342,13 @@ echo "Konfigurationshinweise:"
   && echo "  ✓ Generative Assistant ist aktiviert" \
   || echo "  ! Generative Assistant isEnabled ist nicht 1: ${GEN_ENABLED:-<leer>}"
 
-echo "$GLOBAL_LANGS" | grep -q 'de-DE' \
-  && echo "  ✓ de-DE ist in AppleLanguages vorhanden" \
-  || echo "  ! de-DE wurde in AppleLanguages nicht erkannt"
+echo "$GLOBAL_LANGS" | grep -q 'ru-RU' \
+  && echo "  ✓ ru-RU присутствует в AppleLanguages" \
+  || echo "  ! ru-RU не найден в AppleLanguages"
 
-echo "$CAMPO_LANGS" | grep -q 'de-DE' \
-  && echo "  ✓ Siri AI / Campo ist auf de-DE lokalisiert" \
-  || echo "  ! Siri AI / Campo de-DE wurde nicht erkannt"
+echo "$CAMPO_LANGS" | grep -q 'ru-RU' \
+  && echo "  ✓ Siri AI / Campo локализован на ru-RU" \
+  || echo "  ! Локализация Siri AI / Campo ru-RU не обнаружена"
 
 section "DATENSCHUTZ / VERHALTEN"
 

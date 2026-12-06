@@ -1,6 +1,6 @@
 # Siri AI Diagnostics
 
-**Language:** English | [Deutsch](DIAGNOSTICS.de.md)
+**Language:** English | [Русский](DIAGNOSTICS.ru.md)
 
 Return to the [project overview](../README.md).
 

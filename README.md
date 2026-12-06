@@ -5,11 +5,11 @@
 <h1 align="center">Siri AI EU macOS Recovery</h1>
 
 <p align="center">
-  <strong>Enable Siri AI (Apple Intelligence) on Apple Silicon Macs in the EU / German-language configuration on macOS 27.x</strong>
+  <strong>Enable Siri AI (Apple Intelligence) on Apple Silicon Macs in the EU / Russian-language configuration on macOS 27.x</strong>
 </p>
 
 <p align="center">
-  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.ru.md">Русский</a> ·
   <a href="docs/TECHNICAL.md">Technical details</a> ·
   <a href="docs/DIAGNOSTICS.md">Diagnostics</a> ·
   <a href="docs/VALIDATION.md">Validation</a> ·
@@ -20,14 +20,14 @@
   <img alt="Platform: macOS 27.x Apple Silicon" src="https://img.shields.io/badge/platform-macOS%2027.x%20%7C%20Apple%20Silicon-000000?style=flat-square&logo=apple">
   <img alt="Status: verified on macOS 27.0.1 build 26A434" src="https://img.shields.io/badge/verified-macOS%2027.0.1%20(26A434)-2ea44f?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square">
-  <img alt="Language: English and German documentation" src="https://img.shields.io/badge/docs-EN%20%7C%20DE-blue?style=flat-square">
+  <img alt="Language: English and Russian documentation" src="https://img.shields.io/badge/docs-EN%20%7C%20RU-blue?style=flat-square">
 </p>
 
 ---
 
-**Language:** English | [Deutsch](README.de.md)
+**Language:** English | [Русский](README.ru.md)
 
-A local recovery for Siri AI on Apple Silicon Macs running macOS 27.x in a language/region configuration that is normally ineligible. The procedure reproduced in this project keeps Siri on `en-US`, temporarily recalculates eligibility with English as the primary system language, and then sets macOS and the Siri AI interface to German.
+A local recovery for Siri AI on Apple Silicon Macs running macOS 27.x in a language/region configuration that is normally ineligible. The procedure reproduced in this project keeps Siri on `en-US`, temporarily recalculates eligibility with English as the primary system language, and then sets macOS and the Siri AI interface to Russian.
 
 The final `Siri-AI-EU-Recovery.command` is published unchanged from the verified project version. This repository contains only the script and documentation; personal diagnostics and research data are excluded.
 
@@ -42,18 +42,18 @@ The final `Siri-AI-EU-Recovery.command` is published unchanged from the verified
 | Verified in the local project | **macOS 27.0.1, build 26A434** |
 | System app | `/System/Applications/Siri AI.app` must already exist |
 | Permissions | Signed-in macOS user with access to `sudo` |
-| Final configuration | macOS in German, Siri on `en-US`, Siri AI / `com.apple.campo` in German |
+| Final configuration | macOS in Russian, Siri on `en-US`, Siri AI / `com.apple.campo` in Russian |
 | Foundation check | Working Swift toolchain if an executable `/usr/bin/swift` is present |
 
 Preflight accepts other 27.x builds with a notice. This does **not** verify their compatibility. Intel Macs, other major versions, other language combinations, and different device/account configurations have not been confirmed compatible. The script installs neither the system app nor models and does not guarantee availability of Apple's cloud services.
 
-The final language list is fixed: `de-DE, en-US, en-DE`. The script does not save and reconstruct an arbitrary previous language configuration. Record your current language settings if you want to return to them later.
+The final language list is fixed: `ru-RU, en-US, en-RU`. The script does not save and reconstruct an arbitrary previous language configuration. Record your current language settings if you want to return to them later.
 
 ## Quick start
 
-Short instructions: [English](START-HERE.txt) | [Deutsch](START-HIER.txt).
+Short instructions: [English](START-HERE.txt) | [Русский](START-RU.txt).
 
-Choosing a guide language does not change any system settings. The recovery's console messages remain in German; its fixed final configuration is macOS/Siri AI in German and Siri on `en-US`.
+Choosing a guide language does not change any system settings. The recovery's console messages are in Russian; its fixed final configuration is macOS/Siri AI in Russian and Siri on `en-US`.
 
 1. Download `Siri-AI-EU-Recovery-FINAL.zip` from [Releases](https://github.com/mattisklein/siri-ai-eu-macos-recovery/releases) and extract it into Downloads.
 2. Read the script and these notes, finish any active Siri AI tasks, and run only one recovery instance at a time.
@@ -81,7 +81,7 @@ macOS may apply security checks to downloaded scripts. Check their origin and co
 
 The breakthrough was the combination of **fresh CFPrefs state, about 15 seconds of language propagation, and a subsequent fresh start of `eligibilityd`**. Merely changing `AppleLanguages` proved insufficient in this project.
 
-The script sets Siri to `en-US`, enables Generative Assistant, and temporarily sets `AppleLanguages` to exactly `en-US, de-DE`. After a controlled reload of `cfprefsd`, it checks the English language state through Foundation when the toolchain is available. It sends `AppleLanguagePreferencesChangedNotification` and `AFLanguageCodeDidChangeDarwinNotification`, waits 15 seconds without itself terminating the existing `eligibilityd` instance, and only then starts a fresh instance. The new instance receives both notifications again and may regenerate missing snapshots itself.
+The script sets Siri to `en-US`, enables Generative Assistant, and temporarily sets `AppleLanguages` to exactly `en-US, ru-RU`. After a controlled reload of `cfprefsd`, it checks the English language state through Foundation when the toolchain is available. It sends `AppleLanguagePreferencesChangedNotification` and `AFLanguageCodeDidChangeDarwinNotification`, waits 15 seconds without itself terminating the existing `eligibilityd` instance, and only then starts a fresh instance. The new instance receives both notifications again and may regenerate missing snapshots itself.
 
 The checked target state is:
 
@@ -94,7 +94,7 @@ The checked target state is:
 | `HAS_LINWOOD` | 3 |
 | `LINWOOD_AVAILABILITY` | 1 |
 
-The script then sets macOS to `de-DE, en-US, en-DE` and `com.apple.campo` to `de-DE`; Siri remains on `en-US`. **After this restore, the script deliberately sends no further global language notification.** This avoids explicitly triggering another eligibility calculation with German. It reloads Siri/IntelligenceFlow user processes and Spotlight, opens Siri AI, and checks `SiriAvailability` for up to 120 seconds.
+The script then sets macOS to `ru-RU, en-US, en-RU` and `com.apple.campo` to `ru-RU`; Siri remains on `en-US`. **After this restore, the script deliberately sends no further global language notification.** This avoids explicitly triggering another eligibility calculation with Russian. It reloads Siri/IntelligenceFlow user processes and Spotlight, opens Siri AI, and checks `SiriAvailability` for up to 120 seconds.
 
 If eligibility is already fully active, the English recalculation phase is skipped. See [docs/TECHNICAL.md](docs/TECHNICAL.md) for details, retries, and error codes.
 
@@ -113,12 +113,12 @@ Local eligibility and actual Siri/cloud availability are separate checks. Local 
 | Foundation check fails (exit 2) | Check the Swift toolchain, for example with `xcrun --find swift`. A present `/usr/bin/swift` shim without a working toolchain can fail. Start only one new run after the abort. |
 | No new `eligibilityd` PID (exit 3/4) | Let the run finish and inspect the local report. Do not terminate additional system services speculatively. |
 | Snapshots are missing or target values are not reached (exit 5) | The daemon gets one limited second attempt. Then diagnose locally; never create the plists manually or set answers to 4. |
-| Eligibility reverts during the German restore (exit 6) | The run ends without further language notifications; this state is not confirmed for the particular configuration. |
+| Eligibility reverts during the Russian restore (exit 6) | The run ends without further language notifications; this state is not confirmed for the particular configuration. |
 | Local recovery succeeds, but Siri is not ready | Keep the Mac online and awake. The script waits up to 120 seconds; the readiness check does not prove a successful cloud request. Do not restart PCC/network daemons. |
 | Disabled again after reboot | Run the recovery again as your normal user. |
 | Window closes early on an error | Start through Terminal and read the local report. Check the final message and error codes; exit 0 alone does not confirm a successful cloud request. |
 
-After signals and errors following successful preflight, the script attempts to apply its fixed German final configuration. Failed writes, forced process termination, or power loss can prevent that attempt from succeeding. Check the macOS and Siri language settings manually afterwards. There is no instance lock; parallel runs can interfere with each other.
+After signals and errors following successful preflight, the script attempts to apply its fixed Russian final configuration. Failed writes, forced process termination, or power loss can prevent that attempt from succeeding. Check the macOS and Siri language settings manually afterwards. There is no instance lock; parallel runs can interfere with each other.
 
 ## Security and privacy
 

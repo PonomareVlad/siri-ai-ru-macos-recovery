@@ -28,7 +28,7 @@ Wichtige Voraussetzungen
 - Verifiziert wurde der Ablauf auf macOS 27.0.1, Build 26A434.
 - Das Skript benötigt Administratorrechte und fragt deshalb nach dem
   macOS-Administratorpasswort.
-- Das Skript setzt die macOS-Oberflächensprache am Ende auf Deutsch.
+- В конце скрипт устанавливает русский язык интерфейса macOS.
 - Siri selbst bleibt für den verifizierten Eligibility-Pfad auf en-US.
 
 Was das Skript NICHT verändert
