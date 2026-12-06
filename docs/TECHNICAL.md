@@ -1,10 +1,10 @@
 # Technical recovery flow
 
-**Language:** English | [Deutsch](TECHNICAL.de.md)
+**Language:** English | [Русский](TECHNICAL.ru.md)
 
 [Back to the README](../README.md)
 
-Switching the documentation language changes only the guide. The recovery's fixed final configuration remains German for macOS and Siri AI / Campo, with `en-US` for Siri.
+Switching the documentation language changes only the guide. The recovery's fixed final configuration remains Russian for macOS and Siri AI / Campo, with `en-US` for Siri.
 
 This document describes `Siri-AI-EU-Recovery.command`. The successful activation results come from the local project: verification was performed on an Apple Silicon Mac running **macOS 27.0.1, build 26A434**, with `/System/Applications/Siri AI.app` present. This is a reported test configuration, rather than independent confirmation for every Mac, region or language combination.
 
@@ -29,7 +29,7 @@ The script checks:
 - `/System/Applications/Siri AI.app` must exist as a directory. The script does not create or install this app.
 - `sudo -v` must succeed. Administrator privileges are needed to read the protected eligibility plists and terminate system processes in a controlled manner.
 
-Only after these checks is the finalization handler allowed to set the German configuration. If preflight stops early, the script does not write language preferences. However, local report and temporary files are created before preflight.
+Only after these checks is the finalization handler allowed to set the Russian configuration. If preflight stops early, the script does not write language preferences. However, local report and temporary files are created before preflight.
 
 Run the `.command` file as the signed-in user, **not by running the entire script with `sudo`**. Individual privileged calls take place inside the script. This ensures that the ordinary `defaults` calls apply to the intended user.
 
@@ -66,18 +66,18 @@ If recalculation is needed, Siri AI is closed first. The script then sets:
 ```text
 com.apple.assistant.backedup / Session Language = en-US
 com.apple.siri.generativeassistantsettings / isEnabled = true
-NSGlobalDomain / AppleLanguages = [en-US, de-DE]
+NSGlobalDomain / AppleLanguages = [en-US, ru-RU]
 ```
 
-During this phase, the global list contains **exactly** `en-US`, followed by `de-DE`. Siri remains in English. This ordering is part of the reproduced flow. The recovery does not offer a general choice of arbitrary language lists or other Siri languages.
+During this phase, the global list contains **exactly** `en-US`, followed by `ru-RU`. Siri remains in English. This ordering is part of the reproduced flow. The recovery does not offer a general choice of arbitrary language lists or other Siri languages.
 
 ## 4. Reload CFPrefs and check Foundation
 
 `refresh_preference_daemons()` first terminates reachable `cfprefsd` processes with `killall`, then additionally with `sudo killall`. It waits **3 seconds** and displays the processes that are present again. The recovery does not directly modify system preference files or write a cache by hand.
 
-If `/usr/bin/swift` is present and executable, the script runs a short Foundation test. It prints `Locale.preferredLanguages` and the preferred localization for the candidates `en`, `de`, `fr`, `es`, `it`. The output passes the check if either the language list starts with `en-US` or the preferred localization starts with `en`.
+If `/usr/bin/swift` is present and executable, the script runs a short Foundation test. It prints `Locale.preferredLanguages` and the preferred localization for the candidates `en`, `ru`, `fr`, `es`, `it`. The output passes the check if either the language list starts with `en-US` or the preferred localization starts with `en`.
 
-If the test fails, CFPrefs is reloaded again. There are at most **three Foundation attempts**. If they fail, the activation flow stops with exit code `2`; the finalization handler then attempts to set the German configuration.
+If the test fails, CFPrefs is reloaded again. There are at most **three Foundation attempts**. If they fail, the activation flow stops with exit code `2`; the finalization handler then attempts to set the Russian configuration.
 
 If there is no executable `/usr/bin/swift`, the script skips this additional check. A successful recovery without this test therefore includes no direct Foundation verification. Conversely, an existing Swift launcher without a working toolchain can fail and cause the script to stop. The check does not comprehensively establish the language state of all processes that are already running.
 
@@ -112,30 +112,30 @@ If the six target values are not all reached after the first attempt, the script
 
 If the second process change fails, the script exits with code `4`. If the target state remains incomplete after both attempts, it exits with code `5`. In that case, the recovery also writes selected local diagnostics to its report. Here too, no eligibility answers are manually replaced.
 
-## 7. Fixed German final configuration
+## 7. Fixed Russian final configuration
 
-After a successful local eligibility check, `finalize_german()` sets:
+After a successful local eligibility check, `finalize_russian()` sets:
 
 ```text
-NSGlobalDomain / AppleLanguages = [de-DE, en-US, en-DE]
+NSGlobalDomain / AppleLanguages = [ru-RU, en-US, en-RU]
 com.apple.assistant.backedup / Session Language = en-US
 com.apple.siri.generativeassistantsettings / isEnabled = true
-com.apple.campo / AppleLanguages = [de-DE]
+com.apple.campo / AppleLanguages = [ru-RU]
 ```
 
-This configures German as the primary global language, keeps Siri at `en-US`, and assigns German app localization to Siri AI / Campo. Other apps that are already running may need a later app restart before their displayed language changes.
+This configures Russian as the primary global language, keeps Siri at `en-US`, and assigns Russian app localization to Siri AI / Campo. Other apps that are already running may need a later app restart before their displayed language changes.
 
 Here, “restore” means **this fixed target configuration**. The script does not back up an arbitrary previous language list and automatically restore it. The path for devices that are already eligible also sets this final state. The published script is therefore unsuitable, without changes, for a different desired language profile.
 
 After these preference writes, the script **deliberately posts no further explicit global language notification**. In the documented test, this preserved the eligibility state previously calculated under English. This does not guarantee that Apple or other processes cannot trigger a later recalculation.
 
-The six eligibility values are checked again immediately after setting the German configuration. If they have fallen back, the script exits with code `6`; it does not post additional language notifications or open Siri AI on this exit path.
+The six eligibility values are checked again immediately after setting the Russian configuration. If they have fallen back, the script exits with code `6`; it does not post additional language notifications or open Siri AI on this exit path.
 
-The finalization handler also attempts to apply the German configuration after errors following a successful preflight, and on `INT`, `TERM` and `HUP`. This is a best-effort restoration. Failed `defaults` writes, a forced `SIGKILL`, power loss or other interruptions can prevent it. The script does not check every individual write for success and runs with `set +e`; there is no absolute restoration guarantee.
+The finalization handler also attempts to apply the Russian configuration after errors following a successful preflight, and on `INT`, `TERM` and `HUP`. This is a best-effort restoration. Failed `defaults` writes, a forced `SIGKILL`, power loss or other interruptions can prevent it. The script does not check every individual write for success and runs with `set +e`; there is no absolute restoration guarantee.
 
 ## 8. Reload Siri user processes and wait for availability
 
-After applying the German configuration and checking eligibility again, the script closes Siri AI once more and terminates the reachable user processes:
+After applying the Russian configuration and checking eligibility again, the script closes Siri AI once more and terminates the reachable user processes:
 
 ```text
 intelligenceflowd
@@ -145,7 +145,7 @@ assistantd
 Spotlight
 ```
 
-Spotlight is also reloaded so that its interface can pick up the German localization afresh. After **4 seconds**, the existing Siri AI app is opened. These process restarts can interrupt ongoing Siri interactions.
+Spotlight is also reloaded so that its interface can pick up the Russian localization afresh. After **4 seconds**, the existing Siri AI app is opened. These process restarts can interrupt ongoing Siri interactions.
 
 The script then checks for up to **120 seconds** whether `com.apple.assistant.backedup / SiriAvailability` contains the text `isAvailable = 1;`. It displays selected availability fields along the way. This check is separate from local eligibility success.
 
@@ -160,7 +160,7 @@ If the eligibility check succeeded but `SiriAvailability` is still not ready aft
 | `3` | No new PID was found during the first eligibility restart. |
 | `4` | No new PID was found during the second eligibility restart. |
 | `5` | The complete local eligibility target state was not reached after both attempts. |
-| `6` | The target state fell back immediately after setting the German configuration. |
+| `6` | The target state fell back immediately after setting the Russian configuration. |
 | `130` | The signal handler was triggered by `INT`, `TERM` or `HUP`. |
 
 On normal completion, the script waits for the log stream, removes its temporary working directory and keeps the Terminal window open until Enter is pressed. The explicit error paths `2` through `6` leave the script earlier; the EXIT handler performs the best-effort final configuration and cleanup.

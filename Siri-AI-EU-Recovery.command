@@ -4,9 +4,9 @@
 # Verifiziert auf macOS 27.0.1 (26A434), Apple Silicon.
 #
 # Zielzustand am Ende:
-#   - macOS-Oberflächensprache: Deutsch (de-DE an Position 1)
+#   - Язык интерфейса macOS: Русский (ru-RU на позиции 1)
 #   - Siri-Sprache: en-US
-#   - Siri AI / Campo UI: Deutsch
+#   - Интерфейс Siri AI / Campo: Русский
 #   - GREYMATTER = 4
 #   - AMERICIUM = 4
 #   - SIRI_MODE = 4
@@ -61,7 +61,7 @@ pause_end() {
     read "?Enter drücken zum Schließen ..."
 }
 
-finalize_german() {
+finalize_russian() {
     (( FINALIZED )) && return
     FINALIZED=1
 
@@ -69,11 +69,11 @@ finalize_german() {
     echo "Finaler Sprachzustand wird gesetzt ..."
 
     # Gewünschter Endzustand:
-    # macOS Deutsch, Englisch als Fallback, Siri weiterhin en-US.
+    # macOS на русском, английский как резервный язык, Siri остается en-US.
     /usr/bin/defaults write \
         NSGlobalDomain \
         AppleLanguages \
-        -array "de-DE" "en-US" "en-DE"
+        -array "ru-RU" "en-US" "en-RU"
 
     /usr/bin/defaults write \
         com.apple.assistant.backedup \
@@ -85,11 +85,11 @@ finalize_german() {
         isEnabled \
         -bool true
 
-    # Per-App-Lokalisierung: Siri AI / Campo soll auf Deutsch starten.
+    # Локализация приложения: Siri AI / Campo должен запускаться на русском.
     /usr/bin/defaults write \
         com.apple.campo \
         AppleLanguages \
-        -array "de-DE"
+        -array "ru-RU"
 
     # WICHTIG:
     # Nach diesem Restore KEINE globale Language-Notification posten.
@@ -122,7 +122,7 @@ cleanup() {
     if (( SAFE_TO_FINALIZE )); then
         # Egal ob Erfolg oder Fehler: niemals mit temporär englischer
         # Systemsprache enden.
-        finalize_german
+        finalize_russian
     fi
 
     rm -rf "$TMP" 2>/dev/null || true
@@ -134,7 +134,7 @@ on_signal() {
     echo "Abbruch erkannt."
     [[ -n "$LOGPID" ]] && kill "$LOGPID" 2>/dev/null || true
     if (( SAFE_TO_FINALIZE )); then
-        finalize_german
+        finalize_russian
     fi
     rm -rf "$TMP" 2>/dev/null || true
     exit 130
@@ -251,7 +251,7 @@ foundation_language_check() {
         out="$(/usr/bin/swift -e '
 import Foundation
 print("Locale.preferredLanguages =", Locale.preferredLanguages)
-let candidates = ["en", "de", "fr", "es", "it"]
+let candidates = ["en", "ru", "fr", "es", "it"]
 print("preferredLocalizations =", Bundle.preferredLocalizations(from: candidates, forPreferences: Locale.preferredLanguages))
 ' 2>&1)"
 
@@ -328,7 +328,7 @@ restart_siri_user_stack() {
         killall "$p" 2>/dev/null || true
     done
 
-    # Spotlight-UI darf die deutsche Lokalisierung ebenfalls frisch laden.
+    # Интерфейс Spotlight может заново загрузить русскую локализацию.
     killall Spotlight 2>/dev/null || true
 
     sleep 4
@@ -399,7 +399,7 @@ sudo -v || {
 }
 
 # Ab hier sind Plattform, Siri-AI-App und Administratorzugriff geprüft.
-# Erst jetzt darf der EXIT-Handler im Fehlerfall den gewünschten deutschen
+# Erst jetzt darf der EXIT-Handler im Fehlerfall den gewünschten russischen
 # Endzustand herstellen.
 SAFE_TO_FINALIZE=1
 
@@ -444,7 +444,7 @@ else
     /usr/bin/defaults write \
         NSGlobalDomain \
         AppleLanguages \
-        -array "en-US" "de-DE"
+        -array "en-US" "ru-RU"
 
     echo "AppleLanguages temporär:"
     defaults read -g AppleLanguages
@@ -591,12 +591,12 @@ else
     fi
 fi
 
-section "6. DEUTSCHEN ENDZUSTAND HERSTELLEN"
+section "6. РУССКИЙ КОНЕЧНЫЙ СОСТОЯНИЕ УСТАНОВИТЬ"
 
-finalize_german
+finalize_russian
 
 echo
-echo "Eligibility NACH deutschem Restore – ohne Language-Notification:"
+echo "Eligibility ПОСЛЕ восстановления на русском – без Language-Notification:"
 show_status
 
 if ! eligible_now; then
@@ -606,11 +606,11 @@ if ! eligible_now; then
     exit 6
 fi
 
-section "7. SIRI AI UNTER DEUTSCH FRISCH STARTEN"
+section "7. ЗАПУСТИТЬ SIRI AI СНОВА НА РУССКОМ"
 
 restart_siri_user_stack
 
-# Erst jetzt, also nach deutschem globalem + per-App-Sprachzustand, öffnen.
+# Erst jetzt, nach русской глобальной и per-App-локализации, öffnen.
 open "$SIRI_APP" 2>/dev/null || true
 
 echo
@@ -668,7 +668,7 @@ if (( RECOVERY_OK )) && (( AVAILABLE )); then
     echo
     echo "========================================================================"
     echo "ERFOLG: Siri AI ist freigeschaltet, Siri ist en-US,"
-    echo "macOS/Siri-AI-UI sind auf Deutsch konfiguriert."
+    echo "Интерфейсы macOS/Siri AI настроены на русском."
     echo "========================================================================"
 elif (( RECOVERY_OK )); then
     echo

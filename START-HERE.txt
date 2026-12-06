@@ -3,7 +3,7 @@ Siri AI EU Recovery - English quick-start guide
 
 Documentation / Anleitung:
 English: https://github.com/mattisklein/siri-ai-eu-macos-recovery/blob/main/README.md
-Deutsch: https://github.com/mattisklein/siri-ai-eu-macos-recovery/blob/main/README.de.md
+Русский: https://github.com/mattisklein/siri-ai-eu-macos-recovery/blob/main/README.ru.md
 
 1. Extract Siri-AI-EU-Recovery-FINAL.zip into your Downloads folder.
 
@@ -30,8 +30,8 @@ Requirements and fixed language configuration
 - macOS 27.x and an existing /System/Applications/Siri AI.app.
 - Verified in the local project on macOS 27.0.1, build 26A434.
 - Other 27.x builds are accepted by preflight but are not verified.
-- macOS and the Siri AI interface end up configured in German.
-- Siri remains on en-US. The console messages remain in German.
+- macOS and the Siri AI interface end up configured in Russian.
+- Siri remains on en-US. The console messages remain in Russian.
 - This English guide does not select an English final system language.
 - The script does not save and restore an arbitrary previous language
   configuration. Record your previous settings if you need them later.
@@ -55,5 +55,5 @@ and awake. Do not restart PCC or network daemons speculatively.
 
 This project is unofficial and unaffiliated with Apple. There is no
 guarantee for future macOS versions or cloud availability.
-See the English or German README for complete instructions,
+See the English or Russian README for complete instructions,
 troubleshooting, privacy notes, and the MIT license.

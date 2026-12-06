@@ -1,6 +1,6 @@
 # Publication scope and validation
 
-**Language:** English | [Deutsch](VALIDATION.de.md)
+**Language:** English | [Русский](VALIDATION.ru.md)
 
 Return to the [project overview](../README.md).
 
@@ -9,24 +9,24 @@ The public version was assembled from an explicit file list in a new, separate s
 ## Published files
 
 - `README.md`
-- `README.de.md`
+- `README.ru.md`
 - `LICENSE`
 - `.gitignore`
 - `assets/siri-ai-eu-social-preview.jpg`
 - `START-HERE.txt`
-- `START-HIER.txt`
+- `START-RU.txt`
 - `Siri-AI-EU-Recovery.command`
 - `Siri-AI-Diagnostics.command`
 - `docs/TECHNICAL.md`
-- `docs/TECHNICAL.de.md`
+- `docs/TECHNICAL.ru.md`
 - `docs/VALIDATION.md`
-- `docs/VALIDATION.de.md`
+- `docs/VALIDATION.ru.md`
 - `docs/DIAGNOSTICS.md`
-- `docs/DIAGNOSTICS.de.md`
+- `docs/DIAGNOSTICS.ru.md`
 
 `assets/siri-ai-eu-social-preview.jpg` is the presentation banner shown at the top of both READMEs and intended as the repository social preview. It is a resized copy (1280×640, JPEG) of the project banner. Its text content consists only of generic, illustrative placeholder values (for example `macOS 27 (build 27Axxxx)`, `GREYMATTER`, `AMERICIUM`, `SIRI_MODE`); it contains no usernames, real build numbers, device/account identifiers, personal paths or other private data. Image metadata was reduced to standard JPEG/EXIF fields.
 
-The release asset `Siri-AI-EU-Recovery-FINAL.zip` is distributed separately. The original v1.0.0 ZIP remains unchanged and contains only the `Siri-AI-EU-Recovery/` directory with `Siri-AI-EU-Recovery.command` and the German `START-HIER.txt`. Both files match their repository counterparts byte for byte. The English `START-HERE.txt` is available in the repository; it is not added to the original ZIP. The release's `SHA256SUMS` enables an integrity check:
+The release asset `Siri-AI-EU-Recovery-FINAL.zip` is distributed separately. The original v1.0.0 ZIP remains unchanged and contains only the `Siri-AI-EU-Recovery/` directory with `Siri-AI-EU-Recovery.command` and the Russian `START-RU.txt`. Both files match their repository counterparts byte for byte. The English `START-HERE.txt` is available in the repository; it is not added to the original ZIP. The release's `SHA256SUMS` enables an integrity check:
 
 ```zsh
 # In the directory containing both downloaded release assets:
